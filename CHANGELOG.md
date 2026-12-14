@@ -2,6 +2,19 @@
 
 Semua perubahan penting pada **Chrome Extension Studio Template** dicatat dalam file ini.
 
+## [1.4.0] - 2026-12-14
+
+### Added
+- **Modularisasi Simulator Workbench (Classic Scripts):** Memecah file monolitik `/index.html` menjadi HTML shell ringan ditambah `/workbench.css`, `/workbench-simulators.js` (`window.__WORKBENCH_SIMS__`), dan `/workbench-app.js` (`window.__CHROME_WORKBENCH__`) yang dimuat sebagai classic `<script src="...">` tanpa ESM CORS.
+- **Deterministic `srcdoc` Asset Resolver & Rewriter:** Menambahkan `resolveExtAssetUrl()` dan `rewriteExtensionAssetHtml()` untuk menulis ulang referensi `./...`, `/...`, `<folder>/...`, dan `chrome-extension://<id>/...` pada tag aset (`script`, `link`, `img`, `source`, `video`, `audio`, `embed`) dan CSS `url(...)` di `<style>` tanpa menggandakan prefix folder maupun menyentuh isi inline `<script>` dan tag `<a>`.
+- **Sandbox Safety & Diagnostics:** Guard aman `history.replaceState`/`pushState` di dalam `srcdoc`, capture-phase listener untuk melaporkan aset `<script>`/`<link>`/`<img>` yang gagal dimuat ke Console Log, unified `wrappedFetch` dengan deadline guard `AbortController`, serta pelacakan readiness + safe click replay untuk tombol popup.
+- **Copy Payload & Copy All Log:** Menambahkan utilitas `copyTextSafe()`, tombol `Copy` pada setiap `.log-payload`, serta tombol `Copy All Log` di sebelah `Bersihkan Log`.
+
+### Changed
+- **UI Chrome Native & Responsif:** Mengunci lebar tab browser di `200px` agar konsisten, menghapus `#ext-menu-trigger` dan dropdown/context menu pada ikon ekstensi toolbar agar identik dengan perilaku klik Chrome native, serta menyempurnakan layout `.devtools-header` dan `.log-entry` pada viewport sempit (`<= 900px` dan `<= 720px`).
+- **Ketahanan Dispatch Chrome API & Guard Popover:** Memperbaiki race condition `dispatchMessageToListeners` ketika beberapa listener sync/async terdaftar bersamaan, menampilkan error listener di Console Log (tidak lagi ditelan diam-diam), serta mengganti guard dismiss popup dengan timestamp (`filePickerGuardUntil`, `popupOpenGuardUntil`) dan log alasan penutupan eksplisit.
+- Memperbarui `package.json`, `AI_RULES.md`, `README.md`, dan `CHANGELOG.md` ke `v1.4.0`.
+
 ## [1.3.0] - 2026-12-13
 
 ### Added

@@ -5,21 +5,24 @@ Universal live-preview simulator berbentuk jendela browser Chrome utuh untuk mer
 ## Struktur Arsitektur Dua Lapis
 
     /
-    ├── index.html          # Browser Chrome Workbench, Popover Auto-Sizing, Mini Windows & Mock MV3 API
-    ├── package.json        # Minimal server config untuk preview AI Studio & GitHub import
-    ├── AI_RULES.md         # Standar koding, CSP Manifest V3, dan aturan hemat token AI
-    ├── CHANGELOG.md        # Catatan riwayat perubahan template
-    ├── README.md           # Dokumentasi utama repository
-    ├── sample-ext/         # Contoh ekstensi MV3 lengkap (Strict CSP, _locales i18n, scripting, permissions, sidePanel, mini window, file I/O)
-    └── <nama-ekstensi>/    # Folder inti ekstensi target (siap Load Unpacked ke Chrome)
+    ├── index.html                 # HTML shell browser workbench yang ringan (classic script loader)
+    ├── workbench.css              # Seluruh styling Chrome workbench, fixed 200px tab, DevTools & responsive layout
+    ├── workbench-simulators.js    # Engine srcdoc sandbox, resolver/rewriter path aset ekstensi & generator Target Web
+    ├── workbench-app.js           # Runtime state workbench, navigation engine, MV3 API mock & Console logger
+    ├── package.json               # Minimal server config untuk preview AI Studio & GitHub import
+    ├── AI_RULES.md                # Standar koding, CSP Manifest V3, dan aturan arsitektur simulator
+    ├── CHANGELOG.md               # Catatan riwayat perubahan template
+    ├── README.md                  # Dokumentasi utama repository
+    ├── sample-ext/                # Contoh ekstensi MV3 lengkap (Strict CSP, _locales i18n, scripting, permissions, sidePanel, mini window, file I/O)
+    └── <nama-ekstensi>/           # Folder inti ekstensi target (siap Load Unpacked ke Chrome)
 
-## Fitur Utama Workbench (v1.3.0 — Final Master Template Baseline)
+## Fitur Utama Workbench (v1.4.0)
 
-1. **Tab Kosong (`+`), Browsing Web & Menu Ekstensi:** Tombol `+` membuka tab kosong (`chrome://newtab`) ala Chrome dengan pintasan cepat, sedangkan halaman Options, Side Panel, dan inspect manifest dapat diakses dari menu klik-kanan/dropdown ikon ekstensi atau `chrome.tabs.create()`. Address Bar mendukung URL web eksternal (`https://...`) lengkap dengan riwayat Back/Forward, guard cross-origin, dan fallback card **"Buka di Tab Browser Asli"** saat diblokir `X-Frame-Options` / CSP.
-2. **Toolbar Chrome Ringkas & Side Panel Resizable:** Satu tombol **Reload (`↻`)** melakukan clean reload seluruh halaman dan ekstensi (`loadGeneration` + terminasi `Worker`, `setTimeout`, dan `setInterval`). Side Panel di sisi kanan dapat ditarik lebarnya (`240px`–`55vw`) tanpa lag di atas iframe.
-3. **Target Web Shadow DOM, Nested Form & `chrome.scripting`:** Halaman Target Web Simulator kini menyertakan form bertingkat (`#nested-profile-section`) dan open Shadow DOM (`#shadow-host`) serta dukungan penuh `chrome.scripting.executeScript`, `insertCSS`, dan `removeCSS`.
-4. **Dukungan `chrome.tabs`, `chrome.permissions`, `chrome.i18n`, Pre-Flight & Partial Reset:** Mendukung `chrome.tabs` (`query`, `get`, `create`, `update`, `reload`, `remove`, `sendMessage`), `chrome.permissions`, `chrome.i18n` (`_locales/<lang>/messages.json`), peringatan otomatis jika `fetch()` ekstensi belum terdaftar di `host_permissions`, serta tombol **Reset local** dan **Reset session** terpisah di Storage Inspector.
-5. **Import/Export File Asli, Popover Auto-Sizing & Mini Windows:** `<input type="file">`, `FileReader`, `<a download>`, `chrome.downloads.download`, floating Mini Windows (`chrome.windows.create` / `window.open`), dan Pre-Flight CSP diagnostics berjalan penuh.
+1. **Resolusi Aset `srcdoc` Deterministik & Proteksi Sandbox:** `resolveExtAssetUrl()` dan `rewriteExtensionAssetHtml()` menormalisasi path `./...`, `/...`, `./<folder>/...`, maupun `chrome-extension://<id>/...` tanpa menggandakan prefix folder dan tanpa merusak isi inline `<script>` atau tag `<a>`. Dilengkapi `history.replaceState`/`pushState` safe guard, unified `wrappedFetch` dengan `AbortController` deadline guard, deteksi error aset di Console Log, serta click listener readiness + safe replay untuk tombol popup.
+2. **Komunikasi Chrome API & Broadcast Tangguh:** Perbaikan dispatch `chrome.tabs.sendMessage` / `runtime.onMessage` untuk multi-listener sync + async tanpa short-circuit prematur, serta error logging eksplisit pada listener `storage.onChanged`, `alarms`, `contextMenus`, dan callback tanpa membuang listener secara diam-diam.
+3. **Antarmuka Chrome Native & Tab Konsisten:** Tab browser berukuran tetap `200px`, ikon ekstensi standalone ala Chrome native (klik langsung membuka/menutup popup tanpa dropdown trigger), tombol `+` tab kosong (`chrome://newtab`), Address Bar dengan browsing web eksternal + anti-XFO fallback, serta Side Panel resizable (`240px`–`55vw`).
+4. **DevTools Inspector + Copy Log:** Setiap payload log memiliki tombol **Copy**, tersedia tombol **Copy All Log** di sebelah **Bersihkan Log**, layout `.log-entry` dan `.devtools-header` responsif bebas tumpang-tindih (`<=900px` dan `<=720px`), Storage Inspector (`local` & `session` dengan reset parsial), dan Pre-Flight CSP/Manifest Diagnostics.
+5. **Target Web Shadow DOM, Nested Form & MV3 API Lengkap:** Mendukung `chrome.storage`, `tabs`, `scripting` (`executeScript`, `insertCSS`, `removeCSS`), `permissions`, `i18n`, `action`, `contextMenus`, `downloads`, `windows` (Mini Windows), `sidePanel`, `alarms`, dan `notifications`.
 
 ## Alur Kerja Multi-Project (1 Repo, Beda Branch)
 
