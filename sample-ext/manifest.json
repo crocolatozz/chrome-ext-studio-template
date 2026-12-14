@@ -1,16 +1,53 @@
 {
   "manifest_version": 3,
   "name": "MV3 Demo Helper",
-  "version": "1.0.0",
-  "description": "Ekstensi contoh Manifest V3 untuk menguji chrome.storage.local, chrome.tabs.query, chrome.tabs.sendMessage, dan chrome.tabs.create.",
+  "version": "1.3.0",
+  "default_locale": "id",
+  "description": "Ekstensi contoh Manifest V3 (Strict CSP) untuk menguji storage, scripting, permissions, i18n, action badge, contextMenus, downloads, windows, sidePanel, alarms, notifications, content scripts, dan service worker.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "storage",
     "activeTab",
-    "tabs"
+    "tabs",
+    "scripting",
+    "contextMenus",
+    "downloads",
+    "sidePanel",
+    "alarms",
+    "notifications"
+  ],
+  "optional_permissions": [
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://jsonplaceholder.typicode.com/*",
+    "https://localhost/*"
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "MV3 Demo Helper"
+    "default_title": "MV3 Demo Helper",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
-  "options_page": "options.html"
+  "options_page": "options.html",
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://localhost/*", "http://localhost/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
 }

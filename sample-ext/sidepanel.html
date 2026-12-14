@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MV3 Demo - Side Panel</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+    }
+    [data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+    h1 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+    p { margin: 0 0 12px; font-size: 12px; color: var(--text-muted); }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .row { display: flex; gap: 8px; margin-top: 8px; }
+    button {
+      flex: 1;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-sub);
+    }
+    .footer-credit {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Side Panel MV3</h1>
+  <p>Tersinkron real-time dengan Popup, Options, dan Mini Window.</p>
+
+  <div class="card">
+    <strong>State Storage Saat Ini</strong>
+    <pre id="sp-state">Memuat...</pre>
+    <div class="row">
+      <button id="sp-alarm-btn" type="button" class="primary">Jadwalkan Alarm (2d)</button>
+      <button id="sp-mini-btn" type="button">Buka Mini Window</button>
+    </div>
+  </div>
+
+  <footer class="footer-credit">© 2026 — Developed by FIKRI</footer>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

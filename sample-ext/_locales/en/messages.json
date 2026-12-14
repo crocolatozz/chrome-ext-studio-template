@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "MV3 Demo Helper",
+    "description": "Sample extension name"
+  },
+  "popupGreeting": {
+    "message": "Ready to test MV3 (locale: $LANG$).",
+    "description": "Popup greeting message with placeholder",
+    "placeholders": {
+      "lang": {
+        "content": "$1",
+        "example": "en"
+      }
+    }
+  },
+  "scriptingOk": {
+    "message": "Scripting & Shadow DOM executed on tab #$1.",
+    "description": "Scripting success status"
+  }
+}

@@ -1,7 +1,7 @@
 # AI_RULES.md — Chrome Extension Studio Standards
 
 ## 1. Workspace Architecture (Two-Layer Monorepo)
-- **Root (`/`)**: Universal Live Preview Simulator (`index.html`, `package.json`, `AI_RULES.md`, `sample-ext/`). Do NOT modify root simulator files when working inside an extension subfolder.
+- **Root (`/`)**: Universal Live Preview Simulator (`index.html`, `package.json`, `AI_RULES.md`, `sample-ext/`) rendered as a unified Chrome browser window (Tab Strip with empty `New Tab` `+`, single unified Reload `↻`, icon-only Extension button + toolbar menu/badge on left of Address Bar, internal Target Web + external web browsing with anti-XFO fallback, Shadow DOM & nested form sandbox, persistent tab viewports, auto-sizing popup popover, independent floating Mini Windows, resizable Side Panel dock, and collapsible DevTools Inspector drawer with `chrome.scripting`, `permissions`, `i18n`, partial storage reset, and pre-flight `host_permissions`/CSP diagnostics). Do NOT modify root simulator files when working inside an extension subfolder.
 - **Extension Subfolder (`/<extension-folder>/`)**: Self-contained Manifest V3 extension ready for Chrome `Load unpacked`. Use relative paths only inside this folder.
 
 ## 2. Tech Stack & Manifest V3 CSP
@@ -11,7 +11,8 @@
 ## 3. UI, Icons & Credit Standards
 - **SVG Icons**: Use centralized SVG helpers (`icons.js` -> `renderIcon()`) with monochrome stroke style (`fill="none"`, `stroke="currentColor"`, `stroke-width="2"`, `stroke-linecap="round"`, `stroke-linejoin="round"`). Never alter raster extension icons (`icon16.png`, `icon48.png`, `icon128.png`).
 - **Theming**: Use CSS Custom Properties (variables) to support clean Light & Dark modes.
-- **Mandatory Footer Credit**: Every extension's `popup.html` and `options.html` must include a low-key footer credit formatted strictly as:
+- **Flexible Popup Sizing**: Extension popups must avoid rigid viewport locks; let content dimensions flow naturally (respecting Chrome's safe bounds up to `800px × 600px`) so the simulator's auto-sizing popover adapts smoothly.
+- **Mandatory Footer Credit**: Every extension's `popup.html` and `options.html` (as well as `index.html`) must include a low-key footer credit formatted strictly as:
   `© 2026 — Developed by FIKRI`
 
 ## 4. Versioning Convention (`MAJOR.MINOR.PATCH`)

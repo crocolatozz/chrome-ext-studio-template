@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Window - MV3 Demo</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+    }
+    [data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+    h1 { margin: 0 0 8px; font-size: 15px; }
+    p { margin: 0 0 12px; font-size: 12px; color: var(--text-muted); }
+    input {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+    .row { display: flex; gap: 8px; }
+    button {
+      flex: 1;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .footer-credit {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mini Window Mengambang</h1>
+  <p>Jendela ini tetap terbuka meskipun popup utama ditutup.</p>
+  <input id="mini-note" type="text" placeholder="Ubah demoNote secara real-time..." />
+  <div class="row">
+    <button id="mini-save-btn" type="button" class="primary">Simpan ke Storage</button>
+    <button id="mini-close-btn" type="button">Tutup Jendela</button>
+  </div>
+  <footer class="footer-credit">© 2026 — Developed by FIKRI</footer>
+  <script src="mini.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "MV3 Demo Helper",
+    "description": "Nama ekstensi contoh"
+  },
+  "popupGreeting": {
+    "message": "Siap menguji MV3 (bahasa: $LANG$).",
+    "description": "Pesan sambutan popup dengan placeholder",
+    "placeholders": {
+      "lang": {
+        "content": "$1",
+        "example": "id"
+      }
+    }
+  },
+  "scriptingOk": {
+    "message": "Scripting & Shadow DOM berhasil dijalankan pada tab #$1.",
+    "description": "Status sukses scripting"
+  }
+}

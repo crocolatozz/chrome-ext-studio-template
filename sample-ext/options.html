@@ -5,6 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MV3 Demo Helper - Options</title>
   <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --border-input: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #1e293b;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --btn-hover: #f8fafc;
+      --pre-bg: #0f172a;
+      --pre-text: #e2e8f0;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --bg-card: #111622;
+      --border-color: #273244;
+      --border-input: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --btn-hover: #1e293b;
+      --pre-bg: #070a10;
+      --pre-text: #cbd5e1;
+    }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -12,15 +42,15 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       font-size: 14px;
       line-height: 1.5;
-      color: #0f172a;
-      background-color: #f1f5f9;
+      color: var(--text-main);
+      background-color: var(--bg-page);
     }
 
     .container {
       max-width: 720px;
       margin: 0 auto;
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-radius: 10px;
       padding: 28px;
     }
@@ -29,7 +59,7 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border-color);
       padding-bottom: 16px;
       margin-bottom: 24px;
       gap: 12px;
@@ -44,19 +74,26 @@
 
     .meta {
       font-size: 12.5px;
-      color: #64748b;
+      color: var(--text-muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
     }
 
     .field {
       margin-bottom: 18px;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
     label {
       display: block;
       font-weight: 600;
       font-size: 13px;
-      color: #1e293b;
+      color: var(--text-sub);
       margin-bottom: 6px;
     }
 
@@ -64,17 +101,17 @@
       width: 100%;
       height: 38px;
       padding: 0 12px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-input);
       border-radius: 6px;
-      background-color: #ffffff;
-      color: #0f172a;
+      background-color: var(--bg-card);
+      color: var(--text-main);
       font-size: 14px;
     }
 
     .hint {
       margin-top: 6px;
       font-size: 12px;
-      color: #64748b;
+      color: var(--text-muted);
     }
 
     .actions {
@@ -85,35 +122,39 @@
     }
 
     button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       height: 38px;
       padding: 0 16px;
       border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background-color: #ffffff;
-      color: #0f172a;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-card);
+      color: var(--text-main);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
     button:hover {
-      background-color: #f8fafc;
+      background-color: var(--btn-hover);
     }
 
     button.primary {
-      background-color: #2563eb;
-      border-color: #2563eb;
+      background-color: var(--accent);
+      border-color: var(--accent);
       color: #ffffff;
     }
 
     button.primary:hover {
-      background-color: #1d4ed8;
+      background-color: var(--accent-hover);
     }
 
     .feed {
       margin-top: 24px;
       padding-top: 20px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border-color);
     }
 
     .feed-title {
@@ -126,12 +167,29 @@
       margin: 0;
       padding: 12px 14px;
       border-radius: 6px;
-      background-color: #0f172a;
-      color: #e2e8f0;
+      background-color: var(--pre-bg);
+      color: var(--pre-text);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       line-height: 1.5;
       overflow-x: auto;
+    }
+
+    .footer-credit {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -151,21 +209,33 @@
         </div>
       </div>
 
-      <div class="field">
-        <label for="opt-category">Kategori Default Autofill (key: defaultCategory)</label>
-        <select id="opt-category">
-          <option value="Ekstensi MV3">Ekstensi MV3</option>
-          <option value="Otomasi QA">Otomasi QA</option>
-          <option value="Riset Data">Riset Data</option>
-          <option value="Integrasi API">Integrasi API</option>
-        </select>
+      <div class="grid-2">
+        <div class="field">
+          <label for="opt-category">Kategori Default Autofill (key: defaultCategory)</label>
+          <select id="opt-category">
+            <option value="Ekstensi MV3">Ekstensi MV3</option>
+            <option value="Otomasi QA">Otomasi QA</option>
+            <option value="Riset Data">Riset Data</option>
+            <option value="Integrasi API">Integrasi API</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="opt-theme">Tema Ekstensi (key: theme)</label>
+          <select id="opt-theme">
+            <option value="light">Light Mode</option>
+            <option value="dark">Dark Mode</option>
+          </select>
+        </div>
       </div>
 
       <div class="actions">
-        <button type="submit" class="primary">Simpan Pengaturan</button>
+        <button id="save-btn" type="submit" class="primary">Simpan Pengaturan</button>
         <button id="clear-btn" type="button">Hapus Storage Ekstensi</button>
         <button id="send-msg-btn" type="button">Kirim Pesan Tes ke Target</button>
-        <button id="back-popup-btn" type="button">Kembali ke Popup</button>
+        <button id="ping-bg-btn" type="button">Ping Service Worker</button>
+        <button id="perm-check-btn" type="button">Cek &amp; Request Permission</button>
+        <button id="open-web-tab-btn" type="button">Buka Tab Web (example.com)</button>
       </div>
     </form>
 
@@ -173,90 +243,14 @@
       <h2 class="feed-title">Status &amp; Event Log (chrome.storage.onChanged)</h2>
       <pre id="options-log">Memuat konfigurasi...</pre>
     </div>
+
+    <footer class="footer-credit">
+      <span>© 2026 — Developed by FIKRI</span>
+      <span id="options-version">v1.3.0</span>
+    </footer>
   </div>
 
-  <script>
-    (function () {
-      const titleEl = document.getElementById('options-title');
-      const urlEl = document.getElementById('options-url');
-      const noteEl = document.getElementById('opt-note');
-      const catEl = document.getElementById('opt-category');
-      const logEl = document.getElementById('options-log');
-
-      const manifest = chrome.runtime.getManifest();
-      titleEl.textContent = 'Pengaturan ' + (manifest.name || 'Ekstensi');
-      urlEl.textContent = chrome.runtime.getURL('options.html');
-
-      function writeLog(label, data) {
-        const time = new Date().toLocaleTimeString();
-        logEl.textContent = '[' + time + '] ' + label + '\n' + JSON.stringify(data, null, 2);
-      }
-
-      function loadSettings() {
-        chrome.storage.local.get(
-          { demoNote: 'Entri dari Popup', defaultCategory: 'Ekstensi MV3' },
-          function (items) {
-            noteEl.value = items.demoNote || '';
-            catEl.value = items.defaultCategory || 'Ekstensi MV3';
-            writeLog('Konfigurasi dimuat dari chrome.storage.local', items);
-          }
-        );
-      }
-
-      loadSettings();
-
-      chrome.storage.onChanged.addListener(function (changes, areaName) {
-        if (areaName !== 'local') return;
-        if (changes.demoNote) {
-          noteEl.value = changes.demoNote.newValue || '';
-        }
-        if (changes.defaultCategory && changes.defaultCategory.newValue) {
-          catEl.value = changes.defaultCategory.newValue;
-        }
-        writeLog('Event chrome.storage.onChanged diterima', changes);
-      });
-
-      document.getElementById('options-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const payload = {
-          demoNote: noteEl.value.trim(),
-          defaultCategory: catEl.value,
-          updatedAt: new Date().toLocaleTimeString()
-        };
-        chrome.storage.local.set(payload, function () {
-          writeLog('Pengaturan berhasil disimpan', payload);
-        });
-      });
-
-      document.getElementById('clear-btn').addEventListener('click', function () {
-        chrome.storage.local.clear(function () {
-          noteEl.value = '';
-          catEl.value = 'Ekstensi MV3';
-          writeLog('chrome.storage.local.clear() dijalankan', {});
-        });
-      });
-
-      document.getElementById('send-msg-btn').addEventListener('click', function () {
-        chrome.tabs.sendMessage(
-          1,
-          {
-            action: 'AUTOFILL_SAMPLE',
-            data: {
-              nama: noteEl.value.trim() || 'Entri dari Options',
-              kategori: catEl.value,
-              status: 'Aktif'
-            }
-          },
-          function (res) {
-            writeLog('Respons dari Target Web via chrome.tabs.sendMessage', res);
-          }
-        );
-      });
-
-      document.getElementById('back-popup-btn').addEventListener('click', function () {
-        chrome.tabs.create({ url: chrome.runtime.getURL('popup.html') });
-      });
-    })();
-  </script>
+  <script src="icons.js"></script>
+  <script src="options.js"></script>
 </body>
 </html>
